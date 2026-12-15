@@ -1,0 +1,361 @@
+[
+  {
+    "casino": "BetMGM",
+    "domein": "betmgm.nl",
+    "paginas": [
+      "https://betmgm.nl/"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://betmgm.nl/"
+    ]
+  },
+  {
+    "casino": "711",
+    "domein": "711.nl",
+    "paginas": [
+      "https://711.nl/"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://711.nl/"
+    ]
+  },
+  {
+    "casino": "BetCity",
+    "domein": "betcity.nl",
+    "paginas": [
+      "https://betcity.nl/"
+    ],
+    "status": "niet gelezen",
+    "reden": "de pagina heeft geen leesbare tekst in de HTML (JavaScript)",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://betcity.nl/"
+    ]
+  },
+  {
+    "casino": "Bingoal",
+    "domein": "bingoal.nl",
+    "paginas": [
+      "https://bingoal.nl/"
+    ],
+    "status": "niet gelezen",
+    "reden": "de pagina heeft geen leesbare tekst in de HTML (JavaScript)",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://bingoal.nl/"
+    ]
+  },
+  {
+    "casino": "777",
+    "domein": "casino777.nl",
+    "paginas": [
+      "https://casino777.nl/"
+    ],
+    "status": "niet gelezen",
+    "reden": "HTTP 403",
+    "gelezen_op": "",
+    "gelezen_paginas": []
+  },
+  {
+    "casino": "Circus.nl",
+    "domein": "circus.nl",
+    "paginas": [
+      "https://circus.nl/"
+    ],
+    "status": "niet gelezen",
+    "reden": "HTTP 403",
+    "gelezen_op": "",
+    "gelezen_paginas": []
+  },
+  {
+    "casino": "Fair Play Online Casino",
+    "domein": "fairplaycasino.nl",
+    "paginas": [
+      "https://fairplaycasino.nl/",
+      "https://fairplaycasino.nl/providers"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://fairplaycasino.nl/",
+      "https://fairplaycasino.nl/providers"
+    ]
+  },
+  {
+    "casino": "888",
+    "domein": "888.nl",
+    "paginas": [
+      "https://888.nl/"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://888.nl/"
+    ]
+  },
+  {
+    "casino": "Starcasino",
+    "domein": "starcasino.nl",
+    "paginas": [
+      "https://starcasino.nl/",
+      "https://starcasino.nl/casino/providers"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://starcasino.nl/",
+      "https://starcasino.nl/casino/providers"
+    ]
+  },
+  {
+    "casino": "Bet365",
+    "domein": "bet365.nl",
+    "paginas": [],
+    "uitgesloten": true,
+    "reden": "robots.txt noemt op 15 december 2026 een AI-agent (ChatGPT-User) bij naam; we lezen deze site niet",
+    "status": "niet gelezen"
+  },
+  {
+    "casino": "Holland Casino Online",
+    "domein": "hollandcasino.nl",
+    "paginas": [
+      "https://hollandcasino.nl/"
+    ],
+    "status": "niet gelezen",
+    "reden": "de pagina heeft geen leesbare tekst in de HTML (JavaScript)",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://hollandcasino.nl/"
+    ]
+  },
+  {
+    "casino": "Hard Rock Casino",
+    "domein": "hardrockcasino.nl",
+    "paginas": [
+      "https://hardrockcasino.nl/"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://hardrockcasino.nl/"
+    ]
+  },
+  {
+    "casino": "Jacks.nl",
+    "domein": "jacks.nl",
+    "paginas": [
+      "https://jacks.nl/"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://jacks.nl/"
+    ]
+  },
+  {
+    "casino": "LeoVegas",
+    "domein": "leovegas.nl",
+    "paginas": [
+      "https://leovegas.nl/"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://leovegas.nl/"
+    ]
+  },
+  {
+    "casino": "Lucky7casino.nl",
+    "domein": "lucky7casino.nl",
+    "paginas": [
+      "https://lucky7casino.nl/"
+    ],
+    "status": "niet gelezen",
+    "reden": "de pagina heeft geen leesbare tekst in de HTML (JavaScript)",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://lucky7casino.nl/"
+    ]
+  },
+  {
+    "casino": "GGpoker.nl",
+    "domein": "ggpoker.nl",
+    "paginas": [
+      "https://ggpoker.nl/"
+    ],
+    "status": "gelezen, geen aanbieder genoemd",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://ggpoker.nl/"
+    ]
+  },
+  {
+    "casino": "One Casino",
+    "domein": "nl.onecasino.com",
+    "paginas": [
+      "https://nl.onecasino.com/"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://nl.onecasino.com/"
+    ]
+  },
+  {
+    "casino": "Unibet",
+    "domein": "unibet.nl",
+    "paginas": [
+      "https://unibet.nl/"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://unibet.nl/"
+    ]
+  },
+  {
+    "casino": "Winz",
+    "domein": "winz.nl",
+    "paginas": [
+      "https://winz.nl/"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://winz.nl/"
+    ]
+  },
+  {
+    "casino": "Kansino",
+    "domein": "kansino.nl",
+    "paginas": [
+      "https://kansino.nl/"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://kansino.nl/"
+    ]
+  },
+  {
+    "casino": "Vbet",
+    "domein": "vbet.nl",
+    "paginas": [
+      "https://vbet.nl/"
+    ],
+    "status": "niet gelezen",
+    "reden": "de pagina heeft geen leesbare tekst in de HTML (JavaScript)",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://vbet.nl/"
+    ]
+  },
+  {
+    "casino": "Betnation",
+    "domein": "betnation.nl",
+    "paginas": [
+      "https://betnation.nl/"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://betnation.nl/"
+    ]
+  },
+  {
+    "casino": "Tonybet",
+    "domein": "tonybet.nl",
+    "paginas": [
+      "https://tonybet.nl/"
+    ],
+    "status": "niet gelezen",
+    "reden": "de pagina heeft geen leesbare tekst in de HTML (JavaScript)",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://tonybet.nl/"
+    ]
+  },
+  {
+    "casino": "TOTO Casino",
+    "domein": "casino.toto.nl",
+    "paginas": [
+      "https://casino.toto.nl/",
+      "https://casino.toto.nl/casino/game-providers"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://casino.toto.nl/",
+      "https://casino.toto.nl/casino/game-providers"
+    ]
+  },
+  {
+    "casino": "Getlucky (ComeOn!)",
+    "domein": "getlucky.nl",
+    "paginas": [
+      "https://getlucky.nl/"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://getlucky.nl/"
+    ]
+  },
+  {
+    "casino": "ComeOn!",
+    "domein": "comeon.nl",
+    "paginas": [
+      "https://comeon.nl/"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://comeon.nl/"
+    ]
+  },
+  {
+    "casino": "Zeturf",
+    "domein": "zeturf.nl",
+    "paginas": [
+      "https://zeturf.nl/"
+    ],
+    "status": "niet gelezen",
+    "reden": "de pagina heeft geen leesbare tekst in de HTML (JavaScript)",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://zeturf.nl/"
+    ]
+  },
+  {
+    "casino": "Zebet",
+    "domein": "zebet.nl",
+    "paginas": [
+      "https://zebet.nl/"
+    ],
+    "status": "gelezen, geen aanbieder genoemd",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://zebet.nl/"
+    ]
+  },
+  {
+    "casino": "Hommerson",
+    "domein": "hommerson.nl",
+    "paginas": [],
+    "uitgesloten": true,
+    "reden": "robots.txt noemt AI-agenten bij naam; we lezen deze site niet",
+    "status": "niet gelezen"
+  },
+  {
+    "casino": "Oranje Palace",
+    "domein": "oranjepalace.nl",
+    "paginas": [],
+    "uitgesloten": true,
+    "reden": "robots.txt noemt AI-agenten bij naam; we lezen deze site niet",
+    "status": "niet gelezen"
+  }
+]

@@ -11,24 +11,24 @@ staan die er niet meer is. Lees de lijst dus als “dit zegt het casino op deze 
 
 ## Bestanden
 
-| Bestand | Inhoud |
+| Bestand | Beschrijving |
 |---|---|
 | `data/spelproviders.json` | Eén regel per casino en studio. |
 | `data/spelproviders.csv` | Dezelfde regels als CSV (UTF-8, komma). |
 | `data/casinos.json` | De casino's en pagina's die we probeerden te lezen, met de uitkomst en bij een mislukte lezing de reden. |
 | `data/wijzigingen.json` | Het verschil met de vorige lezing. |
-| `scripts/bijwerken.py` | Leest de pagina's en schrijft bovenstaande bestanden. |
+| `scripts/bijwerken.py` | Leest de casinopagina's en schrijft de bestanden hierboven. |
 
-Velden per regel:
+Opbouw van een regel:
 
-| Veld | Betekenis |
+| Veld | Wat erin staat |
 |---|---|
-| `casino`, `domein` | Naam van het casino en zijn Nederlandse domein. |
+| `casino`, `domein` | De naam van het casino met het Nederlandse domein. |
 | `aanbieder` | De studio, in één vaste schrijfwijze (bijvoorbeeld `Pragmatic Play`, `Play'n GO`). |
 | `bewijs` | `logo` (naam in alt-tekst, titel of bestandsnaam van een plaatje) of `tekst` (naam in zichtbare tekst). |
-| `fragment` | De alt-tekst of bestandsnaam, of hoogstens twaalf woorden uit de tekst rond de naam. |
-| `bron_url` | De pagina van het casino waar het fragment staat. |
-| `gelezen_op` | De dag waarop we die pagina lazen. |
+| `fragment` | Wat er als bewijs staat: alt-tekst, bestandsnaam of een stuk lopende tekst van maximaal twaalf woorden. |
+| `bron_url` | Het adres van de casinopagina met dat fragment. |
+| `gelezen_op` | Datum van de lezing van die pagina. |
 
 Staat een studio alleen in een toernooinaam of een lopende zin, dan is `bewijs` gelijk aan `tekst`. Wie alleen de
 sterkste aanwijzingen wil, filtert op `logo`.
@@ -45,7 +45,7 @@ weigert met HTTP 403, of `robots.txt` noemt een AI-agent bij naam of sluit de pa
 ```
 python -I scripts/bijwerken.py --dry-run     # alleen tonen wat er zou veranderen
 python -I scripts/bijwerken.py --schrijf     # alles lezen en de bestanden schrijven
-python -I scripts/bijwerken.py --csv         # CSV opnieuw maken uit de JSON
+python -I scripts/bijwerken.py --csv         # alleen de CSV vernieuwen
 ```
 
 Gezocht wordt in zichtbare tekst en plaatjes, nooit in scripts of JSON, naar de 68 studionamen die in `AANBIEDERS`

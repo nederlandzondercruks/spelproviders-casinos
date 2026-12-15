@@ -324,11 +324,9 @@
       "https://zeturf.nl/"
     ],
     "status": "niet gelezen",
-    "reden": "de pagina heeft geen leesbare tekst in de HTML (JavaScript)",
+    "reden": "HTTP 0",
     "gelezen_op": "2026-12-15",
-    "gelezen_paginas": [
-      "https://zeturf.nl/"
-    ]
+    "gelezen_paginas": []
   },
   {
     "casino": "Zebet",

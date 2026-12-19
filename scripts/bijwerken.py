@@ -149,7 +149,7 @@ def verschil(oud, nieuw):
     }
 
 
-def bouw(casinos, lees, vandaag):
+def bouw(casinos, lees, vandaag, oud=()):
     """casinos: lijst uit data/casinos.json. lees(url) -> (status, tekst of reden). Geeft (rijen, nieuwe casinolijst)."""
     rijen, uit = [], []
     for c in casinos:
@@ -170,10 +170,19 @@ def bouw(casinos, lees, vandaag):
             for naam, bew in gevonden.items():
                 if naam not in namen or (bew["bewijs"] == "logo" and namen[naam][0]["bewijs"] != "logo"):
                     namen[naam] = (bew, url)
-        if not gelezen:
-            c["status"], c["reden"] = "niet gelezen", reden or "niet bereikbaar"
-        elif woorden_totaal < MIN_WOORDEN:
-            c["status"], c["reden"] = "niet gelezen", "de pagina heeft geen leesbare tekst in de HTML (JavaScript)"
+        fout = None if gelezen and woorden_totaal >= MIN_WOORDEN else (
+            (reden or "niet bereikbaar") if not gelezen else "de pagina heeft geen leesbare tekst in de HTML (JavaScript)")
+        if fout and c.get("status", "").startswith("gelezen"):
+            # een mislukte lezing is geen verwijdering: stand, gelezen_op en regels blijven zoals ze waren
+            c["niet_nagelezen_op"], c["niet_nagelezen_reden"] = vandaag, fout
+            uit.append(c)
+            if c["status"] == "gelezen":
+                rijen.extend(r for r in oud if r["domein"] == c["domein"])
+            continue
+        c.pop("niet_nagelezen_op", None)
+        c.pop("niet_nagelezen_reden", None)
+        if fout:
+            c["status"], c["reden"] = "niet gelezen", fout
         else:
             c["status"] = "gelezen" if namen else "gelezen, geen aanbieder genoemd"
             c.pop("reden", None)
@@ -273,8 +282,8 @@ def main(argv=None):
     vandaag = dt.date.today().isoformat()
     casinos = lees_json(DATA / "casinos.json", [])
     lezer = Lezer(a.map)
-    rijen, nieuw = bouw(casinos, lezer.get, vandaag)
     oud = lees_json(DATA / "spelproviders.json", [])
+    rijen, nieuw = bouw(casinos, lezer.get, vandaag, oud)
     v = verschil(oud, rijen)
     print("casino's gelezen: %d van %d; regels: %d (was %d); erbij %d, weg %d" % (
         sum(c["status"].startswith("gelezen") for c in nieuw), len(nieuw), len(rijen), len(oud), len(v["erbij"]), len(v["weg"])))

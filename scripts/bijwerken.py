@@ -66,9 +66,14 @@ AANBIEDERS = {
 
 # ---------- lezen van een pagina (zonder netwerk, getest) ----------
 
-def bewijsregels(raw):
-    """Geeft (soort, tekst)-paren uit zichtbare tekst en plaatjes. Nooit uit <script>, <style> of JSON."""
-    raw = re.sub(r"(?is)<(script|style|noscript|template)\b.*?</\1>", " ", raw)
+def bewijsregels(raw, sjablonen_mee=False):
+    """Geeft (soort, tekst)-paren uit zichtbare tekst en plaatjes. Nooit uit <script>, <style> of JSON.
+    <template> telt alleen mee als sjablonen_mee (voor lijsten die een site daarin zet)."""
+    if sjablonen_mee:
+        raw = re.sub(r"(?is)<(script|style|noscript)\b.*?</\1>", " ", raw)
+        raw = re.sub(r"(?i)</?template\b[^>]*>", " ", raw)
+    else:
+        raw = re.sub(r"(?is)<(script|style|noscript|template)\b.*?</\1>", " ", raw)
     uit = []
     for m in re.finditer(r"(?is)<img\b[^>]*>", raw):
         tag = m.group(0)
@@ -98,9 +103,8 @@ def venster(tekst, m, breedte=6):
     return " ".join(w.group(0) for w in woorden[a:b])
 
 
-def zoek_aanbieders(raw):
-    """Geeft (treffers per aanbieder, aantal leesbare woorden). Per aanbieder het beste bewijs: eerst logo, dan korte tekst."""
-    regels, woorden = bewijsregels(raw)
+def _beste(regels):
+    """Per aanbieder het beste bewijs: eerst logo, dan korte tekst."""
     gevonden = {}
     for naam, patroon in AANBIEDERS.items():
         rx = re.compile(patroon, re.I)
@@ -117,6 +121,62 @@ def zoek_aanbieders(raw):
                 beste = kandidaat
         if beste:
             gevonden[naam] = {"bewijs": beste[2], "fragment": beste[3]}
+    return gevonden
+
+
+BLOK_OPEN = re.compile(r"<([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>")
+BLOK_ATTR = re.compile(r"""(?is)\b(?:class|id)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)""")
+BLOK_NAAM = re.compile(r"provider|leverancier|filter|dropdown", re.I)
+LEEG = {"img", "br", "hr", "input", "meta", "link", "source", "area", "base", "col", "embed", "param", "track", "wbr"}
+MAX_BLOK = 50000  # een lijst groter dan dit (in HTML) is een paginaomhulsel, geen lijst
+MIN_BLOK = 5      # een blok telt pas als een aanbiederslijst als het er minstens zoveel verschillende noemt
+
+
+def _blokken(raw):
+    """HTML van elementen waarvan class of id provider/leverancier/filter/dropdown noemt."""
+    for m in BLOK_OPEN.finditer(raw):
+        naam = m.group(1).lower()
+        if naam in LEEG or m.group(2).rstrip().endswith("/"):
+            continue
+        if not any(BLOK_NAAM.search(a) for a in BLOK_ATTR.findall(m.group(2))):
+            continue
+        diep = 1
+        for t in re.finditer(r"<(/?)%s\b[^>]*>" % naam, raw[m.end():m.end() + MAX_BLOK]):
+            diep += -1 if t.group(1) else 1
+            if diep == 0:
+                yield raw[m.start():m.end() + t.end()]
+                break
+
+
+def stabiele_aanbieders(raw):
+    """Geeft (blok aanwezig, treffers) uit aanbiederslijsten: blokken (ook binnen <template>) die minstens MIN_BLOK
+    aanbieders noemen. Een tegelbijschrift, promo of toernooi telt hier niet: dat wisselt per dag."""
+    gevonden, aanwezig = {}, False
+    for blok in _blokken(re.sub(r"(?is)<(script|style|noscript)\b.*?</\1>", " ", raw)):
+        g = _beste(bewijsregels(blok, True)[0])
+        if len(g) < MIN_BLOK:
+            continue
+        aanwezig = True
+        for naam, bew in g.items():
+            if naam not in gevonden or (bew["bewijs"] == "logo" and gevonden[naam]["bewijs"] != "logo"):
+                gevonden[naam] = bew
+    return aanwezig, gevonden
+
+
+def zoek_pagina(raw):
+    """Geeft (treffers, leesbare woorden, blok aanwezig, namen in het blok). Elke treffer heeft bron 'stabiel' (staat in
+    een aanbiederslijst) of 'passing' (tegel, promo, toernooi)."""
+    regels, woorden = bewijsregels(raw)
+    gevonden = {n: {**b, "bron": "passing"} for n, b in _beste(regels).items()}
+    aanwezig, stabiel = stabiele_aanbieders(raw)
+    for naam, bew in stabiel.items():
+        gevonden[naam] = {**gevonden.get(naam, bew), "bron": "stabiel"}
+    return gevonden, woorden, aanwezig, set(stabiel)
+
+
+def zoek_aanbieders(raw):
+    """Geeft (treffers per aanbieder, aantal leesbare woorden)."""
+    gevonden, woorden, _, _ = zoek_pagina(raw)
     return gevonden, woorden
 
 
@@ -159,16 +219,20 @@ def bouw(casinos, lees, vandaag, oud=()):
             uit.append(c)
             continue
         namen, woorden_totaal, gelezen, reden = {}, 0, [], ""
+        blok_aanwezig, in_blok = False, set()
         for url in c["paginas"]:
             status, tekst = lees(url)
             if status != 200:
                 reden = reden or ("HTTP %s" % status if isinstance(status, int) else str(status))
                 continue
             gelezen.append(url)
-            gevonden, woorden = zoek_aanbieders(tekst)
+            gevonden, woorden, aanwezig, stabiel = zoek_pagina(tekst)
             woorden_totaal += woorden
+            blok_aanwezig, in_blok = blok_aanwezig or aanwezig, in_blok | stabiel
             for naam, bew in gevonden.items():
-                if naam not in namen or (bew["bewijs"] == "logo" and namen[naam][0]["bewijs"] != "logo"):
+                h = namen.get(naam, (None,))[0]
+                if h is None or (bew["bron"] == "stabiel" and h["bron"] != "stabiel") or (
+                        bew["bron"] == h["bron"] and bew["bewijs"] == "logo" and h["bewijs"] != "logo"):
                     namen[naam] = (bew, url)
         fout = None if gelezen and woorden_totaal >= MIN_WOORDEN else (
             (reden or "niet bereikbaar") if not gelezen else "de pagina heeft geen leesbare tekst in de HTML (JavaScript)")
@@ -181,19 +245,34 @@ def bouw(casinos, lees, vandaag, oud=()):
             continue
         c.pop("niet_nagelezen_op", None)
         c.pop("niet_nagelezen_reden", None)
+        van_casino = []
+        if not fout:
+            # Verwijderen mag alleen (a) als een aanbiederslijst op de pagina de aanbieder vandaag mist en de regel ooit uit
+            # zo'n lijst kwam, of (b) na 3 volledige lezingen achter elkaar zonder treffer. Een gemiste tegel is geen drop.
+            oud_c = {r["aanbieder"]: r for r in oud if r["domein"] == c["domein"]}
+            for naam in sorted(namen):
+                bew, url = namen[naam]
+                vroeger_stabiel = oud_c.get(naam, {}).get("bron") == "stabiel"
+                if vroeger_stabiel and blok_aanwezig and naam not in in_blok:
+                    continue
+                van_casino.append({"casino": c["casino"], "domein": c["domein"], "aanbieder": naam, "bewijs": bew["bewijs"],
+                                   "fragment": bew["fragment"], "bron": "stabiel" if vroeger_stabiel else bew["bron"],
+                                   "bron_url": url, "gelezen_op": vandaag})
+            for naam, r in sorted(oud_c.items()):
+                if naam in namen or (r.get("bron") == "stabiel" and blok_aanwezig):
+                    continue
+                if r.get("gemist", 0) + 1 < 3:
+                    van_casino.append({**r, "gemist": r.get("gemist", 0) + 1})
+            van_casino.sort(key=lambda r: r["aanbieder"])
         if fout:
             c["status"], c["reden"] = "niet gelezen", fout
         else:
-            c["status"] = "gelezen" if namen else "gelezen, geen aanbieder genoemd"
+            c["status"] = "gelezen" if van_casino else "gelezen, geen aanbieder genoemd"
             c.pop("reden", None)
         c["gelezen_op"] = vandaag if gelezen else c.get("gelezen_op", "")
         c["gelezen_paginas"] = gelezen
         uit.append(c)
-        if c["status"] == "gelezen":
-            for naam in sorted(namen):
-                bew, url = namen[naam]
-                rijen.append({"casino": c["casino"], "domein": c["domein"], "aanbieder": naam, "bewijs": bew["bewijs"],
-                              "fragment": bew["fragment"], "bron_url": url, "gelezen_op": vandaag})
+        rijen.extend(van_casino)
     return rijen, uit
 
 

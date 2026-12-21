@@ -73,6 +73,87 @@ class Bouwen(unittest.TestCase):
         self.assertEqual(bw.verschil(oud, nieuw), {"erbij": ["a.nl: Playtech"], "weg": ["a.nl: NetEnt"]})
 
 
+# uitsnede uit de opgeslagen pagina van betnation.nl (21 dec): de aanbiederslijst staat in een <template slot=dropdown-menu>
+UITSNEDE_LIJST = """<div class=games-filter-wrapper><template v-if="provider == '41'"> PRAGMATIC PLAY </template>
+<span class=dropdown-trigger><template slot=dropdown-menu><button class=dropdown-menu__title type=button>Filter op spelleverancier</button>
+""" + "".join(
+    """<div :class="{'is-active' : provider == '%s'}" class="dropdown-item games-filter-providers-dropdown__item" role=menuitem><span class=dropdown-item__title>%s</span> <span class=dropdown-item__icon></span></div>
+""" % (i, n) for i, n in enumerate(["HACKSAW", "PRAGMATIC PLAY", "PLAY&#039;N GO", "WAZDAN", "RED TIGER", "STAKELOGIC"])
+) + "</template></span></div>"
+TEGELS = '<div class="game__provider" data-bg-url="/media/x.png"></div><p>Nieuw: Wazdan Big Bass en Red Tiger Daily Drops</p>'
+VULLING = "<p>%s</p>" % ("woord " * 200)
+
+
+def pagina_met(html):
+    return "<html><body>" + html + VULLING + "</body></html>"
+
+
+def casino():
+    return [{"casino": "A", "domein": "a.nl", "paginas": ["https://a.nl/"], "status": "gelezen", "gelezen_op": "2026-12-18"}]
+
+
+def rij(naam, **extra):
+    return {"casino": "A", "domein": "a.nl", "aanbieder": naam, "bewijs": "tekst", "fragment": naam, "bron_url": "https://a.nl/",
+            "gelezen_op": "2026-12-18", **extra}
+
+
+def lees_pagina(html):
+    return lambda u: (200, pagina_met(html))
+
+
+class Stabiel(unittest.TestCase):
+    def test_lijst_in_template_is_stabiel(self):
+        g, _ = bw.zoek_aanbieders(pagina_met(UITSNEDE_LIJST))
+        for naam in ("Hacksaw Gaming", "Pragmatic Play", "Play'n GO", "Wazdan", "Red Tiger", "Stakelogic"):
+            self.assertEqual(g[naam]["bron"], "stabiel", naam)
+
+    def test_tegel_en_promo_zijn_passing(self):
+        g, _, aanwezig, _ = bw.zoek_pagina(pagina_met(TEGELS))
+        self.assertFalse(aanwezig)
+        self.assertEqual({n: b["bron"] for n, b in g.items()}, {"Wazdan": "passing", "Red Tiger": "passing"})
+
+    def test_gemiste_tegel_verwijdert_niets(self):
+        oud = [rij("Wazdan"), rij("Hacksaw Gaming", bron="stabiel")]
+        rijen, _ = bw.bouw(casino(), lees_pagina("<p>Alleen tekst over Evolution</p>"), "2026-12-21", oud)
+        self.assertEqual({r["aanbieder"]: r.get("gemist") for r in rijen}, {"Evolution": None, "Hacksaw Gaming": 1, "Wazdan": 1})
+        self.assertEqual(bw.verschil(oud, rijen)["weg"], [])
+
+    def test_drie_missers_achter_elkaar_verwijderen(self):
+        oud = [rij("Wazdan")]
+        for dag in ("2026-12-21", "2026-12-28", "2027-01-04"):
+            rijen, _ = bw.bouw(casino(), lees_pagina("<p>Evolution</p>"), dag, oud)
+            oud = [r for r in rijen if r["aanbieder"] == "Wazdan"]
+        self.assertEqual(oud, [])
+
+    def test_treffer_zet_teller_terug(self):
+        oud = [rij("Wazdan", gemist=2)]
+        rijen, _ = bw.bouw(casino(), lees_pagina("<p>Wazdan Big Bass</p>"), "2026-12-21", oud)
+        self.assertEqual(rijen[0]["aanbieder"], "Wazdan")
+        self.assertNotIn("gemist", rijen[0])
+
+    def test_afwezig_uit_stabiele_lijst_verwijdert(self):
+        oud = [rij("Kalamba", bron="stabiel"), rij("Wazdan", bron="stabiel")]
+        rijen, _ = bw.bouw(casino(), lees_pagina(UITSNEDE_LIJST), "2026-12-21", oud)
+        namen = {r["aanbieder"] for r in rijen}
+        self.assertNotIn("Kalamba", namen)
+        self.assertIn("Wazdan", namen)
+        self.assertEqual(bw.verschil(oud, rijen)["weg"], ["a.nl: Kalamba"])
+
+    def test_passing_regel_gaat_niet_weg_om_stabiele_lijst(self):
+        oud = [rij("Kalamba", bron="passing")]
+        rijen, _ = bw.bouw(casino(), lees_pagina(UITSNEDE_LIJST), "2026-12-21", oud)
+        self.assertEqual([r["gemist"] for r in rijen if r["aanbieder"] == "Kalamba"], [1])
+
+    def test_toevoeging_uit_passing_wordt_gemarkeerd(self):
+        rijen, _ = bw.bouw(casino(), lees_pagina(TEGELS), "2026-12-21", [])
+        self.assertEqual({r["aanbieder"]: r["bron"] for r in rijen}, {"Wazdan": "passing", "Red Tiger": "passing"})
+
+    def test_vroeger_stabiele_regel_blijft_stabiel_bij_passing_treffer(self):
+        oud = [rij("Wazdan", bron="stabiel")]
+        rijen, _ = bw.bouw(casino(), lees_pagina(TEGELS), "2026-12-21", oud)
+        self.assertEqual({r["aanbieder"]: r["bron"] for r in rijen}["Wazdan"], "stabiel")
+
+
 class Gegevens(unittest.TestCase):
     def setUp(self):
         self.rijen = json.loads((ROOT / "data" / "spelproviders.json").read_text(encoding="utf-8"))

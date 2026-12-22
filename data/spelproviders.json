@@ -2,6 +2,15 @@
   {
     "casino": "BetMGM",
     "domein": "betmgm.nl",
+    "aanbieder": "1x2 Network",
+    "bewijs": "tekst",
+    "fragment": "1x2 Gaming",
+    "bron_url": "https://betmgm.nl/",
+    "gelezen_op": "2026-12-18"
+  },
+  {
+    "casino": "BetMGM",
+    "domein": "betmgm.nl",
     "aanbieder": "Big Time Gaming",
     "bewijs": "tekst",
     "fragment": "de beste providers zoals Pragmatic Play, Big Time Gaming, Barcrest en NetEnt.",
@@ -108,6 +117,24 @@
     "bron": "passing",
     "bron_url": "https://betmgm.nl/",
     "gelezen_op": "2026-12-22"
+  },
+  {
+    "casino": "BetMGM",
+    "domein": "betmgm.nl",
+    "aanbieder": "Red Tiger",
+    "bewijs": "tekst",
+    "fragment": "Red Tiger",
+    "bron_url": "https://betmgm.nl/",
+    "gelezen_op": "2026-12-18"
+  },
+  {
+    "casino": "BetMGM",
+    "domein": "betmgm.nl",
+    "aanbieder": "Wazdan",
+    "bewijs": "tekst",
+    "fragment": "Wazdan",
+    "bron_url": "https://betmgm.nl/",
+    "gelezen_op": "2026-12-18"
   },
   {
     "casino": "711",
@@ -1192,6 +1219,15 @@
   {
     "casino": "LeoVegas",
     "domein": "leovegas.nl",
+    "aanbieder": "1x2 Network",
+    "bewijs": "tekst",
+    "fragment": "1x2 Gaming",
+    "bron_url": "https://leovegas.nl/",
+    "gelezen_op": "2026-12-18"
+  },
+  {
+    "casino": "LeoVegas",
+    "domein": "leovegas.nl",
     "aanbieder": "Evolution",
     "bewijs": "tekst",
     "fragment": "Evolution",
@@ -1278,6 +1314,24 @@
     "bron": "passing",
     "bron_url": "https://leovegas.nl/",
     "gelezen_op": "2026-12-22"
+  },
+  {
+    "casino": "LeoVegas",
+    "domein": "leovegas.nl",
+    "aanbieder": "Red Tiger",
+    "bewijs": "tekst",
+    "fragment": "Red Tiger",
+    "bron_url": "https://leovegas.nl/",
+    "gelezen_op": "2026-12-18"
+  },
+  {
+    "casino": "LeoVegas",
+    "domein": "leovegas.nl",
+    "aanbieder": "Wazdan",
+    "bewijs": "tekst",
+    "fragment": "Wazdan",
+    "bron_url": "https://leovegas.nl/",
+    "gelezen_op": "2026-12-18"
   },
   {
     "casino": "One Casino",

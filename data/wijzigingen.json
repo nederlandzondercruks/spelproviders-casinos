@@ -1,12 +1,8 @@
 {
-  "gelezen_op": "2026-12-24",
-  "erbij": [],
-  "weg": [
-    "betmgm.nl: 1x2 Network",
-    "betmgm.nl: Red Tiger",
-    "betmgm.nl: Wazdan",
-    "leovegas.nl: 1x2 Network",
-    "leovegas.nl: Red Tiger",
-    "leovegas.nl: Wazdan"
-  ]
+  "gelezen_op": "2026-12-25",
+  "erbij": [
+    "betmgm.nl: Foxium",
+    "leovegas.nl: Foxium"
+  ],
+  "weg": []
 }
